@@ -37,7 +37,6 @@
         <nav aria-label="Principal" style="display:flex;align-items:center;gap:28px">
           <a href="#sobre" onClick="{{ goSobre }}" aria-current="{{ curSobre }}" style="position:relative;padding:14px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;color:#2A2622;text-decoration:none;transition:color 250ms ease" style-hover="color:#735434">Sobre<sc-if value="{{ onSobre }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;bottom:5px;height:1px;background:#B89570"></span></sc-if></a>
           <a href="#servicos" onClick="{{ goServicos }}" aria-current="{{ curServicos }}" style="position:relative;padding:14px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;color:#2A2622;text-decoration:none;transition:color 250ms ease" style-hover="color:#735434">Serviços<sc-if value="{{ onServicos }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;bottom:5px;height:1px;background:#B89570"></span></sc-if></a>
-          <a href="#trabalhos" onClick="{{ goTrabalhos }}" aria-current="{{ curTrabalhos }}" style="position:relative;padding:14px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;color:#2A2622;text-decoration:none;transition:color 250ms ease" style-hover="color:#735434">Trabalhos<sc-if value="{{ onTrabalhos }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;bottom:5px;height:1px;background:#B89570"></span></sc-if></a>
           <a href="#cuidados" onClick="{{ goCuidados }}" aria-current="{{ curCuidados }}" style="position:relative;padding:14px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;color:#2A2622;text-decoration:none;transition:color 250ms ease" style-hover="color:#735434">Cuidados<sc-if value="{{ onCuidados }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;bottom:5px;height:1px;background:#B89570"></span></sc-if></a>
           <a href="#contato" onClick="{{ goContato }}" aria-current="{{ curContato }}" style="position:relative;padding:14px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;color:#2A2622;text-decoration:none;transition:color 250ms ease" style-hover="color:#735434">Contato<sc-if value="{{ onContato }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;bottom:5px;height:1px;background:#B89570"></span></sc-if></a>
           <sc-if value="{{ showHeaderCta }}" hint-placeholder-val="{{ true }}">
@@ -116,12 +115,15 @@
       <div style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start;gap:clamp(36px,4vw,56px)">
         <div style="min-width:0;display:flex;flex-direction:column;gap:36px">
           <div>
-            <p style="margin:0 0 14px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540">1. Serviço</p>
+            <p style="margin:0 0 6px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540">1. Serviço</p>
+            <p style="margin:0 0 14px;font-family:'Lato',sans-serif;font-size:14px;line-height:1.55;color:#4B4540;text-wrap:pretty">O resultado é do seu jeito, do mais natural ao mais marcante. Tamanho e volume são combinados com você antes de começar.</p>
+            <p style="margin:-6px 0 14px;font-family:'Lato',sans-serif;font-size:14px;font-weight:700;line-height:1.55;color:#735434;text-wrap:pretty">Você pode escolher mais de um serviço para fazer no mesmo horário, como cílios e sobrancelha.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px">
               <sc-for list="{{ agServicos }}" as="s" hint-placeholder-count="6">
                 <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="min-height:64px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;text-align:left;cursor:pointer;color:{{ s.fg }};background:{{ s.bg }};border:1px solid {{ s.bd }};transition:background 250ms ease,color 250ms ease,border-color 250ms ease" style-hover="border-color:#92704A">
                   <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:0.03em;text-transform:uppercase">{{ s.nome }}</span>
-                  <span style="font-family:'Lato',sans-serif;font-size:13px;line-height:1.3;color:{{ s.sub }}">{{ s.info }}</span>
+                  <sc-if value="{{ s.hasDesc }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Lato',sans-serif;font-size:13px;line-height:1.45;color:{{ s.sub }};text-wrap:pretty">{{ s.desc }}</span></sc-if>
+                  <span style="font-family:'Lato',sans-serif;font-size:13px;font-weight:700;line-height:1.3;color:{{ s.sub }}">{{ s.info }}</span>
                 </button>
               </sc-for>
             </div>
@@ -166,7 +168,7 @@
           <sc-if value="{{ agFormOpen }}" hint-placeholder-val="{{ true }}">
             <p style="margin:0 0 20px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Seu pedido</p>
             <dl style="margin:0 0 24px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px 20px">
-              <dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Serviço</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResServico }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Dia</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResDia }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Horário</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResHora }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Valor</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResValor }}</dd>
+              <dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Serviço</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResServico }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Dia</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResDia }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Horário</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResHora }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Duração</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResDur }}</dd><dt style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Valor</dt><dd style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:500;line-height:1.4;color:#2A2622">{{ agResValor }}</dd>
             </dl>
             <div style="padding-top:20px;border-top:1px solid #C9B79F">
               <sc-if value="{{ stLoading }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.6;color:#4B4540;text-wrap:pretty;color:#655E57">Carregando…</p></sc-if>
@@ -248,123 +250,87 @@
       <div style="margin-bottom:clamp(40px,5vw,64px);text-align:center">
         <p style="margin:0 0 4px;font-family:'Allura',cursive;font-size:clamp(24px,2.6vw,30px);font-weight:400;line-height:1.2;color:#92704A">O que eu faço</p>
         <h2 style="margin:0;font-family:'Montserrat',sans-serif;font-size:clamp(25px,3vw,32px);font-weight:700;line-height:1.15;letter-spacing:-0.01em;text-transform:uppercase;color:#2A2622">Serviços</h2>
+        <div style="max-width:720px;margin:32px auto 0;padding:clamp(28px,4vw,40px) clamp(22px,4vw,48px);background:#FBF8F3;border:1px solid #B89570;display:flex;flex-direction:column;align-items:center;gap:12px">
+          <p style="margin:0;font-family:'Allura',cursive;font-size:clamp(26px,3vw,32px);font-weight:400;line-height:1.1;color:#92704A">Do seu jeito</p>
+          <p style="margin:0;font-family:'Montserrat',sans-serif;font-size:clamp(17px,2vw,20px);font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622;text-wrap:balance">Você escolhe o resultado</p>
+          <p style="margin:4px 0 0;max-width:56ch;font-family:'Lato',sans-serif;font-size:16px;line-height:1.7;color:#4B4540;text-wrap:pretty">Nenhum serviço precisa ficar grande ou muito volumoso. O tamanho, a curvatura, o volume e o efeito são definidos com você, de acordo com o que você quer: do mais natural, quase imperceptível, ao mais marcante.</p>
+          <p style="margin:0;max-width:56ch;font-family:'Lato',sans-serif;font-size:16px;font-weight:700;line-height:1.7;color:#2A2622;text-wrap:pretty">Antes de começar, a gente conversa e ajusta tudo ao seu gosto.</p>
+        </div>
       </div>
-      <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 40px">
-          <div style="flex:1 1 400px;position:relative;aspect-ratio:4/3;background:#FBF8F3">
-            <image-slot id="servico-extensao" src="assets/cilios-aplicacao.jpg" shape="rect" placeholder="Foto: extensão de cílios (4:3)" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
-          </div>
-          <div style="flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+      <div style="max-width:960px;margin:clamp(40px,5vw,56px) auto 0;display:flex;flex-wrap:wrap;gap:20px">
+          <div style="flex:1 1 340px;padding:clamp(28px,4vw,40px);background:#FBF8F3;border:1px solid #C9B79F;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
             <h3 style="margin:0;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Extensão de cílios</h3>
-            <p style="margin:0;max-width:40ch;font-family:'Lato',sans-serif;font-size:15px;line-height:1.65;color:#4B4540;text-wrap:pretty">Volume brasileiro, egípcio, 5D ou fox eyes, com curvatura, espessura e comprimento escolhidos para o formato dos seus olhos.</p>
+            <p style="margin:0;max-width:52ch;font-family:'Lato',sans-serif;font-size:15px;line-height:1.65;color:#4B4540;text-wrap:pretty">Fios artificiais aplicados um a um sobre os seus cílios naturais. Você escolhe o modelo que quer: volume brasileiro, egípcio, 5D ou fox eyes, com curvatura, espessura e comprimento ajustados ao formato dos seus olhos.</p>
             <a href="#agendar" onClick="{{ goAgendar }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;padding:0 28px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;color:#F5EFE6;background:#3E3934;border:1px solid #3E3934;cursor:pointer;transition:background 250ms ease,color 250ms ease,border-color 250ms ease" style-hover="background:#B89570;color:#2A2622;border-color:#B89570" style-active="background:#8C6C47;border-color:#8C6C47;color:#FFFFFF">Agendar</a>
           </div>
-        </div>
-        <div style="display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:flex-start;gap:28px 40px">
-          <div style="flex:1 1 400px;position:relative;z-index:1;margin-top:clamp(-160px, calc(880px - 100vw), 0px);aspect-ratio:4/3;background:#FBF8F3">
-            <image-slot id="servico-lifting" src="assets/cilios-closeup.jpg" shape="rect" placeholder="Foto: lash lifting (4:3)" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
-          </div>
-          <div style="flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+          <div style="flex:1 1 340px;padding:clamp(28px,4vw,40px);background:#FBF8F3;border:1px solid #C9B79F;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
             <h3 style="margin:0;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Lash lifting</h3>
-            <p style="margin:0;max-width:40ch;font-family:'Lato',sans-serif;font-size:15px;line-height:1.65;color:#4B4540;text-wrap:pretty">Curvatura natural dos cílios, sem alongamento, que levanta e destaca o olhar. Ideal para realçar os cílios naturais, com efeito de máscara.</p>
+            <p style="margin:0;max-width:52ch;font-family:'Lato',sans-serif;font-size:15px;line-height:1.65;color:#4B4540;text-wrap:pretty">Curvatura natural dos cílios, sem alongamento, que levanta e destaca o olhar. Ideal para realçar os cílios naturais, com efeito de máscara.</p>
             <a href="#agendar" onClick="{{ bookLifting }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;padding:0 28px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;color:#F5EFE6;background:#3E3934;border:1px solid #3E3934;cursor:pointer;transition:background 250ms ease,color 250ms ease,border-color 250ms ease" style-hover="background:#B89570;color:#2A2622;border-color:#B89570" style-active="background:#8C6C47;border-color:#8C6C47;color:#FFFFFF">Agendar</a>
           </div>
-        </div>
       </div>
-      <div style="max-width:960px;margin:clamp(64px,8vw,96px) auto 0">
-        <p style="margin:0 0 8px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Todos os serviços</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:40px">
-          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #C9B79F"><h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Volume brasileiro</h4><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Fios em formato de Y que preenchem com leveza, para um efeito natural.</p></div>
-          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #C9B79F"><h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Volume 5D</h4><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Técnica de extensão de cílios com efeito marcado e fios bem definidos, ideal para realçar o olhar com volume moderado e acabamento elegante.</p></div>
-          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #C9B79F"><h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Fox eyes</h4><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Fios mais longos nos cantos externos, que alongam e levantam o olhar.</p></div>
-          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #C9B79F"><h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Lash lifting</h4><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Curvatura natural dos cílios, sem alongamento, que levanta e destaca o olhar.</p></div>
-          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #C9B79F"><h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Sobrancelha</h4><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Design de sobrancelhas pensado para o formato do seu rosto, para emoldurar e valorizar o olhar.</p></div>
-          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #C9B79F"><h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Manutenção</h4><p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Reposição dos fios que caíram com o ciclo natural dos cílios. Para volume brasileiro, egípcio e fox eyes.</p></div>
+      <div style="max-width:960px;margin:clamp(56px,7vw,80px) auto 0">
+        <div style="margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p style="margin:0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;color:#655E57">Todos os serviços</p>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Com fotos de trabalhos feitos pela Emi.</p>
+          </div>
+          <a href="{{ instagramUrl }}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Mais no Instagram</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,28%),1fr));gap:40px 20px">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-1" src="assets/trabalho-volume-brasileiro.jpg" shape="rect" placeholder="Volume brasileiro" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Volume brasileiro</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Fios em formato de Y que preenchem com leveza, para um efeito natural.</p>
+            <a href="#agendar" onClick="{{ bookBrasileiro }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-2" src="assets/trabalho-volume-5d.jpg" shape="rect" placeholder="Volume 5D" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Volume 5D</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Técnica de extensão de cílios com efeito marcado e fios bem definidos, ideal para realçar o olhar com volume moderado e acabamento elegante.</p>
+            <a href="#agendar" onClick="{{ book5d }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-3" src="assets/trabalho-fox-eyes.jpg" shape="rect" placeholder="Fox eyes" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Fox eyes</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Fios mais longos nos cantos externos, que alongam e levantam o olhar.</p>
+            <a href="#agendar" onClick="{{ bookFox }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-4" src="assets/trabalho-lash-lifting.jpg" shape="rect" placeholder="Lash lifting" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Lash lifting</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Curvatura natural dos cílios, sem alongamento, que levanta e destaca o olhar.</p>
+            <a href="#agendar" onClick="{{ bookLifting }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-6" src="assets/trabalho-design-sem-henna.jpg" shape="rect" placeholder="Design de sobrancelha" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Design de sobrancelha</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Design pensado para o formato do seu rosto, para emoldurar e valorizar o olhar.</p>
+            <a href="#agendar" onClick="{{ bookSobrancelha }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-5" src="assets/trabalho-design-com-henna.jpg" shape="rect" placeholder="Design com henna" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Design com henna</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Design com henna, que colore os fios e preenche as falhas.</p>
+            <a href="#agendar" onClick="{{ bookHenna }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+            <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-7" shape="rect" placeholder="Foto: brow lamination" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+            <h4 style="margin:6px 0 0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Brow lamination</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Técnica que alinha e fixa os fios da sobrancelha no formato escolhido, para um efeito mais cheio e penteado.</p>
+            <a href="#agendar" onClick="{{ bookBrow }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
+          </div>
+        </div>
+        <div style="margin-top:40px;padding-top:24px;border-top:1px solid #C9B79F;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px">
+          <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:8px">
+            <h4 style="margin:0;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Manutenção</h4>
+            <p style="margin:0;font-family:'Lato',sans-serif;font-size:14px;line-height:1.65;color:#4B4540;text-wrap:pretty">Reposição dos fios que caíram com o ciclo natural dos cílios. Para volume brasileiro, egípcio e fox eyes.</p>
+          </div>
+          <a href="#agendar" onClick="{{ bookManutencao }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Agendar</a>
         </div>
       </div>
       <div style="margin-top:clamp(48px,6vw,72px);display:flex;justify-content:center">
         <a href="#agendar" onClick="{{ goAgendar }}" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:center;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Ver horários disponíveis</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="trabalhos" data-screen-label="05 Trabalhos" style="background:#EADFCF;color:#4B4540;padding:clamp(80px,10vw,120px) 0;scroll-margin-top:76px">
-    <div style="width:min(90%,1120px);margin:0 auto">
-      <div style="margin-bottom:clamp(40px,5vw,64px);text-align:center">
-        <p style="margin:0 0 4px;font-family:'Allura',cursive;font-size:clamp(24px,2.6vw,30px);font-weight:400;line-height:1.2;color:#92704A">Resultados</p>
-        <h2 style="margin:0;font-family:'Montserrat',sans-serif;font-size:clamp(25px,3vw,32px);font-weight:700;line-height:1.15;letter-spacing:-0.01em;text-transform:uppercase;color:#2A2622">Trabalhos</h2>
-      </div>
-      <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px clamp(32px,5vw,56px)">
-        <div style="flex:1 1 260px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
-          <h3 style="margin:0;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Antes e depois</h3>
-          <p style="margin:0;font-family:'Lato',sans-serif;font-size:15px;line-height:1.65;color:#4B4540;text-wrap:pretty">Escolha a técnica para ver a diferença.</p>
-          <div role="tablist" aria-label="Técnica" style="width:100%;max-width:320px;margin-top:8px;display:flex;flex-direction:column">
-            <button type="button" role="tab" aria-selected="{{ baSel.brasileiro }}" onClick="{{ baGo.brasileiro }}" style="position:relative;display:block;width:100%;min-height:44px;padding:12px 0 12px 20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:left;color:#4B4540;background:transparent;border:0;border-left:1px solid #CFC3B3;cursor:pointer;transition:color 250ms ease" style-hover="color:#735434">Volume brasileiro<sc-if value="{{ baOn.brasileiro }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:8px;bottom:8px;width:2px;background:#B89570"></span></sc-if></button>
-            <button type="button" role="tab" aria-selected="{{ baSel.egipcio }}" onClick="{{ baGo.egipcio }}" style="position:relative;display:block;width:100%;min-height:44px;padding:12px 0 12px 20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:left;color:#4B4540;background:transparent;border:0;border-left:1px solid #CFC3B3;cursor:pointer;transition:color 250ms ease" style-hover="color:#735434">Volume egípcio<sc-if value="{{ baOn.egipcio }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:8px;bottom:8px;width:2px;background:#B89570"></span></sc-if></button>
-            <button type="button" role="tab" aria-selected="{{ baSel.v5d }}" onClick="{{ baGo.v5d }}" style="position:relative;display:block;width:100%;min-height:44px;padding:12px 0 12px 20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:left;color:#4B4540;background:transparent;border:0;border-left:1px solid #CFC3B3;cursor:pointer;transition:color 250ms ease" style-hover="color:#735434">Volume 5D<sc-if value="{{ baOn.v5d }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:8px;bottom:8px;width:2px;background:#B89570"></span></sc-if></button>
-            <button type="button" role="tab" aria-selected="{{ baSel.fox }}" onClick="{{ baGo.fox }}" style="position:relative;display:block;width:100%;min-height:44px;padding:12px 0 12px 20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:left;color:#4B4540;background:transparent;border:0;border-left:1px solid #CFC3B3;cursor:pointer;transition:color 250ms ease" style-hover="color:#735434">Fox eyes<sc-if value="{{ baOn.fox }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:8px;bottom:8px;width:2px;background:#B89570"></span></sc-if></button>
-            <button type="button" role="tab" aria-selected="{{ baSel.lifting }}" onClick="{{ baGo.lifting }}" style="position:relative;display:block;width:100%;min-height:44px;padding:12px 0 12px 20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:left;color:#4B4540;background:transparent;border:0;border-left:1px solid #CFC3B3;cursor:pointer;transition:color 250ms ease" style-hover="color:#735434">Lash lifting<sc-if value="{{ baOn.lifting }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:8px;bottom:8px;width:2px;background:#B89570"></span></sc-if></button>
-            <button type="button" role="tab" aria-selected="{{ baSel.sobrancelha }}" onClick="{{ baGo.sobrancelha }}" style="position:relative;display:block;width:100%;min-height:44px;padding:12px 0 12px 20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-align:left;color:#4B4540;background:transparent;border:0;border-left:1px solid #CFC3B3;cursor:pointer;transition:color 250ms ease" style-hover="color:#735434">Sobrancelha<sc-if value="{{ baOn.sobrancelha }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:-1px;top:8px;bottom:8px;width:2px;background:#B89570"></span></sc-if></button>
-          </div>
-        </div>
-        <div style="flex:2 1 420px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-          <sc-if value="{{ baOn.brasileiro }}" hint-placeholder-val="{{ true }}">
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-brasileiro-antes" shape="rect" placeholder="Antes · volume brasileiro" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Antes</span></div>
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-brasileiro-depois" shape="rect" placeholder="Depois · volume brasileiro" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Depois</span></div>
-          </sc-if>
-          <sc-if value="{{ baOn.egipcio }}" hint-placeholder-val="{{ false }}">
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-egipcio-antes" shape="rect" placeholder="Antes · volume egípcio" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Antes</span></div>
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-egipcio-depois" shape="rect" placeholder="Depois · volume egípcio" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Depois</span></div>
-          </sc-if>
-          <sc-if value="{{ baOn.v5d }}" hint-placeholder-val="{{ false }}">
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-v5d-antes" shape="rect" placeholder="Antes · volume 5d" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Antes</span></div>
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-v5d-depois" shape="rect" placeholder="Depois · volume 5d" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Depois</span></div>
-          </sc-if>
-          <sc-if value="{{ baOn.fox }}" hint-placeholder-val="{{ false }}">
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-fox-antes" shape="rect" placeholder="Antes · fox eyes" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Antes</span></div>
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-fox-depois" shape="rect" placeholder="Depois · fox eyes" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Depois</span></div>
-          </sc-if>
-          <sc-if value="{{ baOn.lifting }}" hint-placeholder-val="{{ false }}">
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-lifting-antes" shape="rect" placeholder="Antes · lash lifting" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Antes</span></div>
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-lifting-depois" shape="rect" placeholder="Depois · lash lifting" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Depois</span></div>
-          </sc-if>
-          <sc-if value="{{ baOn.sobrancelha }}" hint-placeholder-val="{{ false }}">
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-sobrancelha-antes" shape="rect" placeholder="Antes · sobrancelha" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Antes</span></div>
-            <div style="position:relative;aspect-ratio:1/1;background:#E2D5C3"><image-slot id="ba-sobrancelha-depois" shape="rect" placeholder="Depois · sobrancelha" style="position:absolute;inset:0;width:100%;height:100%"></image-slot><span style="position:absolute;left:10px;top:10px;z-index:1;padding:5px 8px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#D2B18B;background:#2A2622;border:1px solid #B89570;pointer-events:none">Depois</span></div>
-          </sc-if>
-        </div>
-      </div>
-      <div style="max-width:960px;margin:clamp(56px,7vw,88px) auto 0">
-        <div style="margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px">
-          <h3 style="margin:0;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:0.01em;text-transform:uppercase;color:#2A2622">Galeria</h3>
-          <a href="{{ instagramUrl }}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0 5px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;color:#2A2622;border-bottom:1px solid #B89570;transition:color 250ms ease" style-hover="color:#735434">Mais no Instagram</a>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px">
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="position:relative;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-1" src="assets/trabalho-volume-brasileiro.jpg" shape="rect" placeholder="Volume brasileiro" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
-            <span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.35;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540;text-wrap:balance">Volume brasileiro</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="position:relative;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-2" src="assets/trabalho-volume-5d.jpg" shape="rect" placeholder="Volume 5D" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
-            <span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.35;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540;text-wrap:balance">Volume 5D</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="position:relative;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-3" src="assets/trabalho-fox-eyes.jpg" shape="rect" placeholder="Fox eyes" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
-            <span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.35;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540;text-wrap:balance">Fox eyes</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="position:relative;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-4" src="assets/trabalho-lash-lifting.jpg" shape="rect" placeholder="Lash lifting" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
-            <span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.35;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540;text-wrap:balance">Lash lifting</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="position:relative;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-5" src="assets/trabalho-design-com-henna.jpg" shape="rect" placeholder="Design com henna" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
-            <span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.35;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540;text-wrap:balance">Design com henna</span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="position:relative;aspect-ratio:4/5;background:#E2D5C3"><image-slot id="galeria-6" src="assets/trabalho-design-sem-henna.jpg" shape="rect" placeholder="Design sem henna" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
-            <span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1.35;letter-spacing:0.06em;text-transform:uppercase;color:#4B4540;text-wrap:balance">Design sem henna</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -452,7 +418,6 @@
         <nav aria-label="Rodapé" style="display:flex;flex-wrap:wrap;gap:0 24px">
           <a href="#sobre" onClick="{{ goSobre }}" style="padding:12px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#EFE8DE;transition:color 250ms ease" style-hover="color:#E5CBA8">Sobre</a>
           <a href="#servicos" onClick="{{ goServicos }}" style="padding:12px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#EFE8DE;transition:color 250ms ease" style-hover="color:#E5CBA8">Serviços</a>
-          <a href="#trabalhos" onClick="{{ goTrabalhos }}" style="padding:12px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#EFE8DE;transition:color 250ms ease" style-hover="color:#E5CBA8">Trabalhos</a>
           <a href="#cuidados" onClick="{{ goCuidados }}" style="padding:12px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#EFE8DE;transition:color 250ms ease" style-hover="color:#E5CBA8">Cuidados</a>
           <a href="#conteudo" onClick="{{ goConteudo }}" style="padding:12px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#EFE8DE;transition:color 250ms ease" style-hover="color:#E5CBA8">Foto &amp; Conteúdo</a>
           <a href="#contato" onClick="{{ goContato }}" style="padding:12px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#EFE8DE;transition:color 250ms ease" style-hover="color:#E5CBA8">Contato</a>
@@ -479,7 +444,6 @@
         <a href="#inicio" onClick="{{ goInicio }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Início</a>
         <a href="#sobre" onClick="{{ goSobre }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Sobre</a>
         <a href="#servicos" onClick="{{ goServicos }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Serviços</a>
-        <a href="#trabalhos" onClick="{{ goTrabalhos }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Trabalhos</a>
         <a href="#cuidados" onClick="{{ goCuidados }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Cuidados</a>
         <a href="#conteudo" onClick="{{ goConteudo }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Foto &amp; Conteúdo</a>
         <a href="#contato" onClick="{{ goContato }}" style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:#2A2622" style-hover="color:#735434">Contato</a>
@@ -495,14 +459,14 @@ class Component extends DCLogic {
     vw: typeof document !== 'undefined' ? (document.documentElement.clientWidth || window.innerWidth) : 1280,
     active: 'inicio', menuOpen: false, ba: 'brasileiro', faq: 0,
     cfg: null, live: false,
-    agStatus: 'loading', agData: null, agServico: null, agDia: null, agHora: null, agPage: 0,
+    agStatus: 'loading', agData: null, agSel: [], agDia: null, agHora: null, agPage: 0,
     agErr: '', agSending: false, agSent: false,
     authReady: false, user: null, perfil: null, authTab: 'entrar',
     aNome: '', aWhats: '', aEmail: '', aSenha: '', pNome: '', pWhats: '',
     authErr: '', authMsg: '', authBusy: false,
     meus: [], meusErr: '', cancelId: null, cancelBusy: false,
   };
-  ids = ['inicio', 'sobre', 'agendar', 'servicos', 'trabalhos', 'cuidados', 'conteudo', 'contato'];
+  ids = ['inicio', 'sobre', 'agendar', 'servicos', 'cuidados', 'conteudo', 'contato'];
   techs = ['brasileiro', 'egipcio', 'v5d', 'fox', 'lifting', 'sobrancelha'];
   wd = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   wdLong = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -623,7 +587,7 @@ class Component extends DCLogic {
     let s = null;
     try { s = JSON.parse(sessionStorage.getItem('emi-agenda-sel') || 'null'); sessionStorage.removeItem('emi-agenda-sel'); } catch (e) {}
     if (!s) return;
-    this.setState({ agServico: s.servico || null, agDia: s.dia || null, agHora: s.hora || null });
+    this.setState({ agSel: s.servicos || (s.servico ? [s.servico] : []), agDia: s.dia || null, agHora: s.hora || null });
     setTimeout(() => this.scrollToSection('agendar'), 500);
   }
 
@@ -642,7 +606,7 @@ class Component extends DCLogic {
       if (bad) throw bad.error;
       const c = r[2].data || {};
       this.setState({ agStatus: 'ready', agData: {
-        servicos: (r[0].data || []).filter(x => !/ensaio|fotogr/i.test(String(x.nome || ''))),
+        servicos: (r[0].data || []).filter((x, i, arr) => !/ensaio|fotogr/i.test(String(x.nome || '')) && arr.findIndex(y => String(y.nome || '').trim().toLowerCase() === String(x.nome || '').trim().toLowerCase()) === i),
         horarios: (r[1].data || []).map(x => ({ dia: x.dia, abre: x.abre, fecha: x.fecha, pausaInicio: x.pausa_inicio, pausaFim: x.pausa_fim })),
         ocupados: this.splitBusy(r[3].data || []),
         config: { intervalo: c.intervalo, diasFrente: c.dias_frente, antecedencia: c.antecedencia_horas },
@@ -673,7 +637,7 @@ class Component extends DCLogic {
     const util = dia => ({ dia, abre: '09:00', fecha: '18:00', pausaInicio: '12:00', pausaFim: '13:00' });
     const o = (n, a, b) => ({ data: k(n), a: this.toMin(a), b: this.toMin(b) });
     return {
-      servicos: [['Aplicação volume brasileiro', 100, 150], ['Aplicação volume 5D', 100, 150], ['Aplicação fox eyes', 100, 150], ['Lash lifting', 80, 75], ['Manutenção volume brasileiro', 80, 80], ['Manutenção volume egípcio', 80, 80], ['Manutenção fox eyes', 80, 80]].map((x, i) => ({ id: i + 1, nome: x[0], duracao: x[1], valor: x[2] })),
+      servicos: [['Aplicação volume brasileiro', 100, 150], ['Aplicação volume 5D', 100, 150], ['Aplicação fox eyes', 100, 150], ['Lash lifting', 80, 75], ['Manutenção volume brasileiro', 80, 80], ['Manutenção volume egípcio', 80, 80], ['Manutenção fox eyes', 80, 80], ['Design de sobrancelha', 30, 25], ['Design de sobrancelha henna', 50, 40], ['Brow lamination', 80, 110]].map((x, i) => ({ id: i + 1, nome: x[0], duracao: x[1], valor: x[2] })),
       horarios: [1, 2, 3, 4, 5].map(util).concat([{ dia: 6, abre: '09:00', fecha: '13:00' }]),
       ocupados: [o(1, '09:00', '12:00'), o(1, '14:00', '16:00'), o(2, '13:00', '15:30'), o(3, '10:00', '11:30'), o(4, '15:00', '18:00'), o(6, '00:00', '24:00')],
       config: { intervalo: 30, diasFrente: 30, antecedencia: 12 },
@@ -729,22 +693,33 @@ class Component extends DCLogic {
     return out;
   }
 
-  pickServico(nome) {
+  selServs(names, data) {
+    const all = ((data || this.state.agData) || {}).servicos || [];
+    return names.map(n => all.find(x => x.nome === n)).filter(Boolean);
+  }
+
+  pickServico(nome, only) {
     this.setState(st => {
       const sv = ((st.agData && st.agData.servicos) || []).find(x => x.nome === nome);
       if (!sv) return null;
+      const has = st.agSel.indexOf(nome) >= 0;
+      const agSel = only ? [nome] : has ? st.agSel.filter(x => x !== nome) : st.agSel.concat([nome]).slice(-4);
       let { agDia, agHora } = st;
-      if (agDia) {
-        const list = this.slots(this.parseBR(agDia), +sv.duracao || 60, st.agData);
+      const svs = this.selServs(agSel, st.agData);
+      if (agDia && svs.length) {
+        const dur = svs.reduce((m, x) => m + (+x.duracao || 60), 0);
+        const list = this.slots(this.parseBR(agDia), dur, st.agData);
         if (!list.length) { agDia = null; agHora = null; } else if (agHora && list.indexOf(agHora) < 0) agHora = null;
       }
-      return { agServico: nome, agDia, agHora, agErr: '' };
+      if (!svs.length) agHora = null;
+      return { agSel, agDia, agHora, agErr: '' };
     });
   }
 
   async enviar() {
     const st = this.state, d = st.agData;
-    const sv = d && (d.servicos || []).find(x => x.nome === st.agServico);
+    const svs = this.selServs(st.agSel, d);
+    const sv = svs.length ? { id: svs[0].id, nome: svs.map(x => x.nome).join(' + '), duracao: svs.reduce((m, x) => m + (+x.duracao || 60), 0) } : null;
     if (!sv || !st.agDia || !st.agHora) return this.setState({ agErr: 'Escolha o serviço, o dia e o horário.' });
     this.setState({ agSending: true, agErr: '' });
     const iso = this.isoBR(st.agDia, st.agHora);
@@ -754,7 +729,9 @@ class Component extends DCLogic {
       this.demo = Object.assign({}, this.demo, { ocupados: this.demo.ocupados.concat([{ data: st.agDia, a, b: a + (+sv.duracao || 60) }]) });
       return this.setState(s => ({ agSending: false, agSent: true, agData: this.demo, meus: s.meus.concat([{ id: Date.now(), servico: sv.nome, inicio: iso, status: 'pendente' }]) }));
     }
-    const { error } = await this.sb.rpc('agendar', { p_servico: sv.id, p_inicio: iso });
+    const { error } = svs.length > 1
+      ? await this.sb.rpc('agendar_varios', { p_servicos: svs.map(x => x.id), p_inicio: iso })
+      : await this.sb.rpc('agendar', { p_servico: sv.id, p_inicio: iso });
     if (error) {
       const m = String(error.message || '').toLowerCase();
       const lost = /ocupado|prazo|fora/.test(m);
@@ -764,6 +741,7 @@ class Component extends DCLogic {
         : m.indexOf('fora') >= 0 ? 'Esse horário está fora do atendimento. Escolha outro.'
         : m.indexOf('perfil') >= 0 ? 'Complete o seu nome e WhatsApp para agendar.'
         : m.indexOf('login') >= 0 || m.indexOf('jwt') >= 0 ? 'Sua sessão expirou. Entre de novo para agendar.'
+        : /agendar_varios|function|schema cache/.test(m) ? 'No momento, marque um serviço por vez. Para combinar serviços, fale com a Emi pelo WhatsApp.'
         : 'Não foi possível agendar agora. Tente de novo em instantes.';
       this.setState({ agSending: false, agErr: msg, agHora: lost ? null : st.agHora });
       if (lost) this.loadAgenda();
@@ -833,7 +811,7 @@ class Component extends DCLogic {
   entrarGoogle() {
     if (!this.sb) return;
     const st = this.state;
-    try { sessionStorage.setItem('emi-agenda-sel', JSON.stringify({ servico: st.agServico, dia: st.agDia, hora: st.agHora })); } catch (e) {}
+    try { sessionStorage.setItem('emi-agenda-sel', JSON.stringify({ servicos: st.agSel, dia: st.agDia, hora: st.agHora })); } catch (e) {}
     this.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
   }
 
@@ -861,13 +839,35 @@ class Component extends DCLogic {
     this.setState(s => ({ cancelBusy: false, cancelId: null, meus: s.meus.filter(x => x.id !== id) }));
   }
 
-  bookService(term) {
+  bookService(term, avoid) {
     return e => {
       if (e && e.preventDefault) e.preventDefault();
-      const sv = ((this.state.agData && this.state.agData.servicos) || []).find(x => String(x.nome).toLowerCase().indexOf(term) >= 0);
-      if (sv) this.pickServico(sv.nome);
+      const norm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const all = ((this.state.agData && this.state.agData.servicos) || []).filter(x => norm(x.nome).indexOf(term) >= 0);
+      const sv = all.find(x => !avoid || norm(x.nome).indexOf(avoid) < 0) || all[0];
+      if (sv) this.pickServico(sv.nome, true);
       this.scrollToSection('agendar');
     };
+  }
+
+  descOf(nome) {
+    const n = String(nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (n.indexOf('manutencao') >= 0) {
+      if (n.indexOf('brasileiro') >= 0) return 'Reposição dos fios do volume brasileiro.';
+      if (n.indexOf('egipcio') >= 0) return 'Reposição dos fios do volume egípcio.';
+      if (n.indexOf('5d') >= 0) return 'Reposição dos fios do volume 5D.';
+      if (n.indexOf('fox') >= 0) return 'Reposição dos fios do fox eyes.';
+      return 'Reposição dos fios que caíram com o ciclo natural dos cílios.';
+    }
+    if (n.indexOf('lamina') >= 0) return 'Fios alinhados e fixados, para sobrancelhas mais cheias e penteadas.';
+    if (n.indexOf('henna') >= 0) return 'Design com henna, que colore os fios e preenche as falhas.';
+    if (n.indexOf('sobrancelha') >= 0) return 'Design pensado para o formato do seu rosto.';
+    if (n.indexOf('lifting') >= 0) return 'Curvatura natural dos cílios, sem alongamento.';
+    if (n.indexOf('brasileiro') >= 0) return 'Fios em formato de Y, para um efeito natural.';
+    if (n.indexOf('egipcio') >= 0) return 'Fios em formato de W, para um olhar mais cheio.';
+    if (n.indexOf('5d') >= 0) return 'Efeito marcado, com fios bem definidos.';
+    if (n.indexOf('fox') >= 0) return 'Fios mais longos nos cantos, que alongam o olhar.';
+    return '';
   }
 
   fmtDur(m) {
@@ -910,6 +910,13 @@ class Component extends DCLogic {
       whatsUrl: wFull ? 'https://wa.me/' + wFull : '',
       whatsDisplay: this.maskPhone(wLocal),
       bookLifting: this.bookService('lifting'),
+      bookBrasileiro: this.bookService('volume brasileiro', 'manutencao'),
+      book5d: this.bookService('5d', 'manutencao'),
+      bookFox: this.bookService('fox', 'manutencao'),
+      bookSobrancelha: this.bookService('sobrancelha', 'henna'),
+      bookHenna: this.bookService('henna'),
+      bookBrow: this.bookService('lamina'),
+      bookManutencao: this.bookService('manutencao'),
       ensaioWhatsUrl: wFull ? 'https://wa.me/' + wFull + '?text=' + encodeURIComponent('Olá, Emi! Tenho interesse em um ensaio fotográfico. Podemos conversar sobre a data e o tempo necessário?') : '',
       baOn: {}, baSel: {}, baGo: {},
       faqOpen: {}, faqClosed: {}, faqExp: {}, faqGo: {},
@@ -935,11 +942,12 @@ class Component extends DCLogic {
 
     const d = st.agData;
     const servs = (d && d.servicos) || [];
-    const sel = servs.find(x => x.nome === st.agServico) || null;
-    const dur = sel ? (+sel.duracao || 60) : (servs.length ? Math.min.apply(null, servs.map(x => +x.duracao || 60)) : 60);
+    const selList = this.selServs(st.agSel, d);
+    const sel = selList.length ? selList : null;
+    const dur = sel ? selList.reduce((m, x) => m + (+x.duracao || 60), 0) : (servs.length ? Math.min.apply(null, servs.map(x => +x.duracao || 60)) : 60);
     const C = { on: ['#2A2622', '#B89570', '#B89570'], off: ['#2A2622', '#FBF8F3', '#C9B79F'], dis: ['#9A938B', '#E7E3DE', '#E7E3DE'] };
     const sty = k => ({ fg: C[k][0], bg: C[k][1], bd: C[k][2] });
-    v.agServicos = servs.map(x => { const on = x.nome === st.agServico; return Object.assign({ nome: x.nome, info: [this.fmtDur(x.duracao), this.fmtValor(x.valor)].filter(Boolean).join(' · '), sub: on ? '#2A2622' : '#655E57', pressed: String(on), pick: () => this.pickServico(x.nome) }, sty(on ? 'on' : 'off')); });
+    v.agServicos = servs.map(x => { const on = st.agSel.indexOf(x.nome) >= 0; const desc = this.descOf(x.nome); return Object.assign({ nome: x.nome, desc, hasDesc: !!desc, info: [this.fmtDur(x.duracao), this.fmtValor(x.valor)].filter(Boolean).join(' · '), sub: on ? '#2A2622' : '#655E57', pressed: String(on), pick: () => this.pickServico(x.nome) }, sty(on ? 'on' : 'off')); });
     const today = this.day0(new Date());
     const ahead = Math.max(7, +((d && d.config && d.config.diasFrente) || 30));
     const pages = Math.ceil(ahead / 7);
@@ -982,10 +990,11 @@ class Component extends DCLogic {
       : !selDate ? 'Agora escolha um dia.'
       : 'Sem horários livres neste dia. Escolha outra data.';
     const diaTxt = selDate ? this.wdLong[selDate.getDay()] + ', ' + this.keyBR(selDate).slice(0, 5) : '';
-    v.agResServico = st.agServico || '—';
+    v.agResServico = sel ? selList.map(x => x.nome).join(' + ') : '—';
+    v.agResDur = sel ? this.fmtDur(dur) : '—';
     v.agResDia = diaTxt || '—';
     v.agResHora = st.agHora || '—';
-    v.agResValor = sel ? (this.fmtValor(sel.valor) || '—') : '—';
+    v.agResValor = sel ? (this.fmtValor(selList.reduce((m, x) => m + (+x.valor || 0), 0)) || '—') : '—';
     v.agHasErr = !!st.agErr;
     v.agErr = st.agErr;
     v.agEnviar = () => this.enviar();

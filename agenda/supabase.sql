@@ -82,7 +82,9 @@ select v.nome, v.duracao, v.valor, v.ordem from (values
   ('Manutenção volume brasileiro', 80, 80.00, 5),
   ('Manutenção volume egípcio', 80, 80.00, 6),
   ('Manutenção fox eyes', 80, 80.00, 7),
-  ('Ensaio fotográfico', 120, 200.00, 8)
+  ('Design de sobrancelha', 30, 25.00, 8),
+  ('Design de sobrancelha henna', 50, 40.00, 9),
+  ('Brow lamination', 80, 110.00, 10)
 ) as v(nome, duracao, valor, ordem)
 where not exists (select 1 from public.servicos);
 
@@ -173,6 +175,69 @@ exception when exclusion_violation then
   raise exception 'ocupado';
 end $$;
 
+create or replace function public.agendar_varios(p_servicos bigint[], p_inicio timestamptz)
+returns bigint
+language plpgsql security definer set search_path = public as $$
+declare
+  v_p public.perfis;
+  v_c public.config;
+  v_h public.horarios;
+  v_nome text;
+  v_dur int;
+  v_valor numeric(10,2);
+  v_n int;
+  v_fim timestamptz;
+  v_dia date;
+  v_hi time;
+  v_hf time;
+  v_id bigint;
+begin
+  if auth.uid() is null then raise exception 'login'; end if;
+  select * into v_p from public.perfis where id = auth.uid();
+  if v_p.id is null or length(v_p.nome) < 2 or length(v_p.whatsapp) < 10 then raise exception 'perfil'; end if;
+  if p_servicos is null or cardinality(p_servicos) = 0 or cardinality(p_servicos) > 4 then raise exception 'servico'; end if;
+  select string_agg(s.nome, ' + ' order by array_position(p_servicos, s.id)), sum(s.duracao), sum(s.valor), count(*)
+    into v_nome, v_dur, v_valor, v_n
+    from public.servicos s where s.id = any(p_servicos) and s.ativo;
+  if v_n is null or v_n = 0 or v_n <> (select count(distinct x) from unnest(p_servicos) x) then raise exception 'servico'; end if;
+  select * into v_c from public.config where id = 1;
+
+  v_fim := p_inicio + make_interval(mins => v_dur);
+  v_dia := (p_inicio at time zone 'America/Sao_Paulo')::date;
+  v_hi := (p_inicio at time zone 'America/Sao_Paulo')::time;
+  v_hf := (v_fim at time zone 'America/Sao_Paulo')::time;
+
+  if p_inicio < now() + make_interval(hours => v_c.antecedencia_horas)
+     or v_dia > (now() at time zone 'America/Sao_Paulo')::date + v_c.dias_frente then
+    raise exception 'prazo';
+  end if;
+
+  select * into v_h from public.horarios where dia = extract(dow from v_dia)::int;
+  if v_h.abre is null or v_h.fecha is null or v_hi < v_h.abre or v_hf > v_h.fecha
+     or (v_fim at time zone 'America/Sao_Paulo')::date <> v_dia
+     or (v_h.pausa_inicio is not null and v_h.pausa_fim is not null and v_hi < v_h.pausa_fim and v_hf > v_h.pausa_inicio) then
+    raise exception 'fora';
+  end if;
+
+  if exists (select 1 from public.bloqueios b where b.inicio < v_fim and b.fim > p_inicio) then
+    raise exception 'ocupado';
+  end if;
+
+  if (select count(*) from public.agendamentos a
+       where a.cliente = auth.uid() and a.status <> 'cancelado' and a.fim > now()) >= v_c.limite_por_cliente then
+    raise exception 'limite';
+  end if;
+
+  insert into public.agendamentos (cliente, nome, whatsapp, servico, valor, inicio, fim)
+  values (auth.uid(), v_p.nome, v_p.whatsapp, v_nome, v_valor, p_inicio, v_fim)
+  returning id into v_id;
+  return v_id;
+exception when exclusion_violation then
+  raise exception 'ocupado';
+end $$;
+
+grant execute on function public.agendar_varios(bigint[], timestamptz) to authenticated;
+
 create or replace function public.cancelar_agendamento(p_id bigint) returns void
 language plpgsql security definer set search_path = public as $$
 begin
@@ -225,7 +290,7 @@ grant select on public.perfis to authenticated;
 grant update (nome, whatsapp) on public.perfis to authenticated;
 
 revoke execute on function public.agendar(bigint, timestamptz), public.cancelar_agendamento(bigint) from public, anon;
-grant execute on function public.agendar(bigint, timestamptz), public.cancelar_agendamento(bigint) to authenticated;
+grant execute on function public.agendar(bigint, timestamptz), public.agendar_varios(bigint[], timestamptz), public.cancelar_agendamento(bigint) to authenticated;
 grant execute on function public.eh_admin(), public.horarios_ocupados(timestamptz, timestamptz) to anon, authenticated;
 
 -- Depois que a Emi criar a conta dela pelo site, rode só a linha abaixo com o e-mail dela (sem os dois traços):
